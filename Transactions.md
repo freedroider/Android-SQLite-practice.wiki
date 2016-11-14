@@ -75,7 +75,7 @@ try {
 }
 ```
 
-### Loop insert
+### List insert v1
 
 ```java
 private SQLiteDatabase database;
@@ -85,6 +85,28 @@ public void insertData(List<Data> data) {
     try {
         for(Data objectData : data) {
              database.insert(TABLE_NAME, null, data.toContentValues());
+        }
+        database.setTransactionSuccessful();
+    } finally {
+        database.endTransaction();
+    }
+}
+```
+
+### List insert v2
+```java
+private SQLiteDatabase database;
+
+...
+public void insertData(List<Data> data) {
+    SQLiteStatement insertDataStatement = database.compileStatement(SOME_STATEMENT);
+    database.beginTransaction();
+    try {
+        for(Data objectData : data) {
+            insertDataStatement.bindLong(data.getId());
+            ... // Other bindings
+            insertDataStatement.executeInsert();
+            insertDataStatement.clearBindings();
         }
         database.setTransactionSuccessful();
     } finally {
