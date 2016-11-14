@@ -17,6 +17,9 @@
 
 ![Atomicity rollback](https://s22.postimg.org/indmb7a6p/7b9ecb6f1a.png)
 
+Успешная transaction:
+![Successful transaction](https://s15.postimg.org/yzsy19tm3/21ab66734a.png)
+
 ### Consistency
 
 ### Isolation
