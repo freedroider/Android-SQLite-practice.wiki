@@ -59,7 +59,9 @@ database.insert(TABLE_NAME, null, contentValues);
 2. Жители всем известного города вяло расстаются с кровным бабосиком и мы не успеваем собрать сумму к сроку
 3. Денег нет но вы держитесь (Деньги возвращаются спонсорам) **ROLLBACK**
 
-## Code block
+## Code blocks
+
+### Generic
 
 ```java
 private SQLiteDatabase database;
@@ -70,5 +72,23 @@ try {
     database.setTransactionSuccessful();
 } finally {
     database.endTransaction();
+}
+```
+
+### Loop insert
+
+```java
+private SQLiteDatabase database;
+...
+public void insertData(List<Data> data) {
+    database.beginTransaction();
+    try {
+        for(Data objectData : data) {
+             database.insert(TABLE_NAME, null, data.toContentValues());
+        }
+        database.setTransactionSuccessful();
+    } finally {
+        database.endTransaction();
+    }
 }
 ```
