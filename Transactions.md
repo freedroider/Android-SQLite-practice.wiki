@@ -15,7 +15,7 @@
 Успешная transaction:
 ![Successful transaction](https://s15.postimg.org/yzsy19tm3/21ab66734a.png)
 
-### Consistency
+### Consistency (Согласованность)
 
 Transaction переводит базу данных из одного согласованного (целостного) состояния в другое согласованное (целостное) состояние. Внутри transaction согласованность базы данных может нарушаться.
 
