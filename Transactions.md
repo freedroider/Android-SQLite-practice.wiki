@@ -65,6 +65,7 @@ database.insert(TABLE_NAME, null, contentValues);
 
 ```java
 private SQLiteDatabase database;
+
 ...
 database.beginTransaction();
 try {
@@ -79,6 +80,7 @@ try {
 
 ```java
 private SQLiteDatabase database;
+
 ...
 public void insertData(List<Data> data) {
     database.beginTransaction();
