@@ -8,7 +8,7 @@
 
 Атомарность гарантирует, что никакая транзакция не будет зафиксирована в системе частично. Будут либо выполнены **все** её подоперации, либо не выполнено **ни одной**. 
 
-![Atomicity rollback](https://postimg.org/image/6jilztclf/)
+![Atomicity rollback](https://s21.postimg.org/ildztyltz/508e8c1948.png)
 
 ### Consistency
 
