@@ -44,7 +44,8 @@ database.insert(TABLE_NAME, null, contentValues);
 ## Code block
 
 ```java
-SQLiteDatabase database;
+private SQLiteDatabase database;
+...
 database.beginTransaction();
 try {
     ...  //Other things with database, read/insert/update/delete in loop
