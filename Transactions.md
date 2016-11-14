@@ -75,7 +75,7 @@ try {
 }
 ```
 
-### List insert v1
+### Insert list of data (Legacy)
 
 ```java
 private SQLiteDatabase database;
@@ -93,7 +93,7 @@ public void insertData(List<Data> data) {
 }
 ```
 
-### List insert v2
+### Insert list of data (Statement)
 ```java
 private SQLiteDatabase database;
 
