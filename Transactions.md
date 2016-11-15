@@ -38,7 +38,7 @@ Transaction разных пользователей не должны мешат
 
 Если транзакция выполнена, то результаты ее работы должны сохраниться в базе данных, даже если в следующий момент произойдет сбой системы, наступит Апокалипсис или Никита зарелизит флэш.
 
-##Android
+##SQLite and Android 
 При работе с transactions, важно понимать, что каждая transaction имеет следующий lifecycle:
 
 Ситуация **Rollback**
@@ -48,28 +48,6 @@ Transaction разных пользователей не должны мешат
 Ситуация **Successful**
 ![Successful transaction](https://s15.postimg.org/yzsy19tm3/21ab66734a.png)
 
-###Общий синтаксис
-
-```java
-private SQLiteDatabase database;
-
-...
-database.beginTransaction();
-try {
-    ...  //Other things with database, read/insert/update/delete in loop
-    database.setTransactionSuccessful();
-} finally {
-    database.endTransaction();
-}
-```
-
-###Открытие transaction
-
-###Выполнение подопераций
-
-###Закрытие transaction
-
-## Transactions в SQLite
 Transaction **дорогостоящий** механизм обеспечения стабильной, целостной и предсказуемой работы БД. По умолчанию для транзакции создается файл (так называемый journal) и операции транзакции записываются сначала в него, по окончанию транзакции данные файла 'сливаются' в файл БД (.sqlite), а .journal чистится, удаляется, либо забивается '0' в зависимости от выбранного режима работы (по умолчанию - удаляется).
 
 В SQLite **любое** изменение в БД делается через transactions. Это означает, что transaction либо будет создано **явно** (объявление transaction в коде ручками), либо **неявно**.
@@ -88,6 +66,45 @@ END TRANSACTION;
 ```
 
 В связи с этим, при INSERT/DELETE/UPDATE большого количества записи данных будет создано огромное количество транзакций  и могут возникнуть различные проблемы производительности, времени выполнения и т.д. Как следствие запись будет производится очень долго. Для **решения** этой проблемы необходимо самому следить за созданием транзакций. 
+
+###Общий синтаксис
+
+```java
+private SQLiteDatabase database;
+
+...
+database.beginTransaction();
+try {
+    ...  //Other things with database, read/insert/update/delete in loop
+    database.setTransactionSuccessful();
+} finally {
+    database.endTransaction();
+}
+```
+
+###Открытие transaction
+Открытие transaction делается перед блоком `try...finally...` Существует несколько вариаций открытия transaction:
+* `database.beginTransaction();` - открывает transaction в моде **EXCLUSIVE** (полностью блокируется доступ к БД, даже на чтение, пока transaction не завершится или не будет аварийного отключения системы или приложения);
+* `database.beginTransactionNonExclusive();` - открывает transaction в моде **IMMEDIATE**.
+
+Так же есть вариации с передачей listener `database.beginTransactionWithListener(SQLiteTransactionListener listener)` и `database.beginTransactionWithListenerNonExclusive(SQLiteTransactionListener listener)`, методы которого будут вызваны: 
+* `onBegin()` - сразу же после начала transaction;
+* `onCommit()` - сразу же после commit'а transaction;
+* `onRollback()` - откат transaction.
+
+###Выполнение подопераций
+Внутри transaction могут производится различные CRUD-операции (create/read/update/delete), а так же вложенные transaction. Подоперации выполняются внутри блока `try {...}`, а последней строчкой в блоке **обязательно** должна быть `database.setTransactionSuccessful()`.
+
+Почему так?
+
+Если transaction **не устанавливается** как successful, то она автоматически становится со статусом **rollback**. Поэтому не забывайте указывать это **явно**.
+
+###Закрытие transaction
+Закрытие transaction происходит при помощи метода `database.endTransaction()` в блоке `finally {...}`.
+
+Почему так?
+
+Если в блоке `try{...}` произошла какая-то ошибка (например, деление на 0 или ошибка в запросе SQLite), то метод не дойдет до строчки `database.setTransactionSuccessful()` и выкинет исключение.  
 
 ## Code blocks
 
