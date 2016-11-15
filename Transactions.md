@@ -7,13 +7,6 @@
 
 Атомарность гарантирует, что никакая transaction не будет зафиксирована в системе частично. Будут либо выполнены **все** её подоперации, либо не выполнено **ни одной**. Если transaction не удаётся полностью завершить, результаты всех её до сих пор произведённых действий будут отменены (**rollback**) и система вернётся в исходное состояние — со стороны будет казаться, что транзакции и не было. 
 
-Ситуация **rollback**:
-
-![Atomicity rollback](https://s22.postimg.org/indmb7a6p/7b9ecb6f1a.png)
-
-Ситуация **success**:
-![Successful transaction](https://s15.postimg.org/yzsy19tm3/21ab66734a.png)
-
 ### Consistency (Согласованность)
 
 Transaction переводит базу данных из одного согласованного (целостного) состояния в другое согласованное (целостное) состояние. Внутри transaction согласованность базы данных может нарушаться.
@@ -25,6 +18,37 @@ Transaction разных пользователей не должны мешат
 ### Durability (Долговечность)
 
 Если транзакция выполнена, то результаты ее работы должны сохраниться в базе данных, даже если в следующий момент произойдет сбой системы, наступит Апокалипсис или Никита зарелизит флэш.
+
+##Android
+При работе с transactions, важно понимать, что каждая transaction имеет следующий lifecycle:
+
+Ситуация **ROLLBACK**
+
+![Rollback transaction](https://s17.postimg.org/4oexofqxr/7b9ecb6f1a.png)
+
+Ситуация **SUCCESS**
+![Successful transaction](https://s15.postimg.org/yzsy19tm3/21ab66734a.png)
+
+###Общий синтаксис
+
+```java
+private SQLiteDatabase database;
+
+...
+database.beginTransaction();
+try {
+    ...  //Other things with database, read/insert/update/delete in loop
+    database.setTransactionSuccessful();
+} finally {
+    database.endTransaction();
+}
+```
+
+###Открытие transaction
+
+###Выполнение подопераций
+
+###Закрытие transaction
 
 ## Transactions в SQLite
 Transaction **дорогостоящий** механизм обеспечения стабильной, целостной и предсказуемой работы БД. По умолчанию для транзакции создается файл (так называемый journal) и операции транзакции записываются сначала в него, по окончанию транзакции данные файла 'сливаются' в файл БД (.sqlite), а .journal чистится, удаляется, либо забивается '0' в зависимости от выбранного режима работы (по умолчанию - удаляется).
@@ -64,21 +88,6 @@ END TRANSACTION;
 3. Денег нет но вы держитесь (деньги возвращаются спонсорам) **ROLLBACK**
 
 ## Code blocks
-
-### Generic
-
-```java
-private SQLiteDatabase database;
-
-...
-database.beginTransaction();
-try {
-    ...  //Other things with database, read/insert/update/delete in loop
-    database.setTransactionSuccessful();
-} finally {
-    database.endTransaction();
-}
-```
 
 ### Insert list of data (Legacy)
 
