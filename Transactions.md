@@ -88,7 +88,7 @@ try {
 ###Открытие transaction
 Открытие transaction делается перед блоком `try...finally...` Существует несколько вариаций открытия transaction:
 * `database.beginTransaction();` - открывает transaction в моде **EXCLUSIVE** (полностью блокируется доступ к БД, даже на чтение, пока transaction не завершится или не будет аварийного отключения системы или приложения);
-* `database.beginTransactionNonExclusive();` - открывает transaction в моде **IMMEDIATE**.
+* `database.beginTransactionNonExclusive();` - открывает transaction в моде **IMMEDIATE** (БД блокируется на запись, чтение может осуществляться).
 
 Так же есть вариации с передачей listener `database.beginTransactionWithListener(SQLiteTransactionListener listener)` и `database.beginTransactionWithListenerNonExclusive(SQLiteTransactionListener listener)`, методы которого будут вызваны: 
 * `onBegin()` - сразу же после начала transaction;
