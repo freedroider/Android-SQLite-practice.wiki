@@ -140,7 +140,7 @@ public void insertData(List<Data> data) {
     database.beginTransaction();
     try {
         for(Data objectData : data) {
-            insertDataStatement.bindLong(data.getId());
+            insertDataStatement.bindLong(objectData.getId());
             ... // Other bindings
             insertDataStatement.executeInsert();
             insertDataStatement.clearBindings();
