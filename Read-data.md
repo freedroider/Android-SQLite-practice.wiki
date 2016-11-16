@@ -23,6 +23,3 @@
 
 ##Aggregate Functions 
 ###Code blocks
-
-
-###Code blocks
