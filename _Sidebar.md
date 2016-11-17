@@ -1,11 +1,11 @@
-1. [Home][home]
-2. [Intro][intro]
-3. [CRUD][crud]
+# [Home][home]
+1. [Intro][intro]
++ [CRUD][crud]
   * [READ][read]
-4. [Features][features]
++ [Features][features]
   * [Transactions][transactions]
-5. [Settings][settings]
-6. [Tools][tools]
++ [Settings][settings]
++ [Tools][tools]
 
 [home]: https://github.com/freedroider/Android-SQLite-practice/wiki
 [intro]: https://github.com/freedroider/Android-SQLite-practice/wiki/Intro
