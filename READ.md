@@ -69,10 +69,12 @@ public List<Data> selectData() {
     Cursor cursor = database.query(...);
     if(cursor == null) {
        //Something went wrong
+       ...
     }
     try {
         while(cursor.moveToNext()) {
             //Parse data
+            ...
         }
     } finally {
         cursor.close();
