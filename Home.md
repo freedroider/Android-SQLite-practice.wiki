@@ -1,5 +1,7 @@
 **SQLite**
 
+![SQLite icon](https://dab1nmslvvntp.cloudfront.net/wp-content/uploads/2015/03/1425667074SQLite370.svg-Custom.png)
+
 | [Intro](https://github.com/freedroider/Android-SQLite-practice/wiki/Intro) | [CRUD](https://github.com/freedroider/Android-SQLite-practice/wiki/CRUD) | [Features](https://github.com/freedroider/Android-SQLite-practice/wiki/Features) | [Settings](https://github.com/freedroider/Android-SQLite-practice/wiki/Settings) | [Tools](https://github.com/freedroider/Android-SQLite-practice/wiki/Tools) |
 | --- |---|---|---|---|
 | | | | | |
