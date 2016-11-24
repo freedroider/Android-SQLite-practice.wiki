@@ -92,6 +92,7 @@ public List<Data> selectData() {
 Методы категории **parsing** отвечают за получение данных из текущей записи `cursor.get...(int columnIndex)`, `columnIndex` - это index столбца с которого необходимо получить запись.  
 
 Пример, есть такая таблица:  
+
 | Id  | Name     | Email         |
 | --- |:--------:| -------------:|
 | 5   | Oliver   | jo@gmail.com  |  
