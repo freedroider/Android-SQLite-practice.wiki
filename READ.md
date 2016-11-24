@@ -85,8 +85,12 @@ public List<Data> selectData() {
 ```
 
 ###Получение объекта Cursor
+Как сказано выше, `Cursor` мы получаем, как результат выполнения `database.query(...)` и/или `database.rawQuery(...)`. 
 
 ###Парсинг результатов запросов
+Методы `Cursor` можно разделить на две категории:  
+- management;  
+- parsing.
 
 ###Закрытие Cursor
 
