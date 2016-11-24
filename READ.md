@@ -84,6 +84,12 @@ public List<Data> selectData() {
 }
 ```
 
+###Получение объекта `Cursor`
+
+###Парсинг результатов запросов
+
+###Закрытие `Cursor`
+
 ###Code blocks
 
 ##JOIN
