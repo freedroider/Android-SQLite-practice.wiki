@@ -86,7 +86,24 @@ public List<Data> selectData() {
 Методы `Cursor` можно **условно** разделить на две категории:  
 - management;  
 - parsing.  
+
 Методы категории **management** отвечают за перемещение cursor по результатам выборки `cursor.move(int position)` или `cursor.moveTo...()`, проверки позиций `cursor.isFirst()`, `cursor.isLast()` etc., получение количества записей `cursor.getItemCount()`, закрытие `cursor.close()`.  
+
+Методы категории **parsing** отвечают за получение данных `cursor.get...(int columnIndex)` из текущей записи, `columnIndex` - это название столбца с которого необходимо получить запись.  
+Пример:  
+
+| Id  | Name     | Email         |
+| --- |:--------:| -------------:|
+| 5   | Oliver   | jo@gmail.com  |  
+
+```java
+    ...
+
+    int idIndex = cursor.getColumnIndex("Id");    //idIndex = 0;
+    int nameIndex = cursor.getColumnIndex("Name");    //nameIndex = 1;
+    
+    ...
+```
 
 Зачем закрывать cursor? 
  
