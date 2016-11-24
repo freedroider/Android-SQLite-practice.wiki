@@ -104,7 +104,7 @@ public List<Data> selectData() {
 ```
 
 _Зачем закрывать cursor? _
- 
+
 ##JOIN
 ###Code blocks
 
