@@ -89,13 +89,14 @@ public List<Data> selectData() {
 
 Методы категории **management** отвечают за перемещение cursor по результатам выборки `cursor.move(int position)` или `cursor.moveTo...()`, проверки позиций `cursor.isFirst()`, `cursor.isLast()` etc., получение количества записей `cursor.getItemCount()`, закрытие `cursor.close()`.  
 
-Методы категории **parsing** отвечают за получение данных `cursor.get...(int columnIndex)` из текущей записи, `columnIndex` - это название столбца с которого необходимо получить запись.  
-Пример:  
+Методы категории **parsing** отвечают за получение данных из текущей записи `cursor.get...(int columnIndex)`, `columnIndex` - это index столбца с которого необходимо получить запись.  
 
+Пример, есть такая таблица:  
 | Id  | Name     | Email         |
 | --- |:--------:| -------------:|
 | 5   | Oliver   | jo@gmail.com  |  
 
+Тогда:  
 ```java
     ...
 
