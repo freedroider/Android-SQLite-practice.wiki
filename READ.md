@@ -103,7 +103,7 @@ public List<Data> selectData() {
     int nameIndex = cursor.getColumnIndex("Name");    //nameIndex = 1;
 ```
 
-Зачем закрывать cursor? 
+_Зачем закрывать cursor? _
  
 ##JOIN
 ###Code blocks
