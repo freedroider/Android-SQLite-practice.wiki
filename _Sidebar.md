@@ -1,5 +1,6 @@
 # [Home][home]
 1. [Intro][intro]
+  * [Create Table][create_table]
 + [CRUD][crud]
   * [READ][read]
 + [Features][features]
@@ -9,6 +10,7 @@
 
 [home]: https://github.com/freedroider/Android-SQLite-practice/wiki
 [intro]: https://github.com/freedroider/Android-SQLite-practice/wiki/Intro
+[create_table]: https://github.com/freedroider/Android-SQLite-practice/wiki/Create-Table
 [crud]: https://github.com/freedroider/Android-SQLite-practice/wiki/CRUD
 [read]: https://github.com/freedroider/Android-SQLite-practice/wiki/READ
 [features]: https://github.com/freedroider/Android-SQLite-practice/wiki/Features
