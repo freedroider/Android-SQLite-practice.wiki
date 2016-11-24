@@ -90,8 +90,6 @@ public List<Data> selectData() {
 
 ###Закрытие Cursor
 
-###Code blocks
-
 ##JOIN
 ###Code blocks
 
