@@ -82,18 +82,14 @@ public List<Data> selectData() {
     //Return list of the data
     ...
 }
-```
-
-###Получение объекта Cursor
-Как сказано выше, `Cursor` мы получаем, как результат выполнения `database.query(...)` и/или `database.rawQuery(...)`. 
-
-###Парсинг результатов запросов
-Методы `Cursor` можно разделить на две категории:  
+```  
+Методы `Cursor` можно **условно** разделить на две категории:  
 - management;  
-- parsing.
+- parsing.  
+Методы категории **management** отвечают за перемещение cursor по результатам выборки `cursor.move(int position)` или `cursor.moveTo...()`, проверки позиций `cursor.isFirst()`, `cursor.isLast()` etc., получение количества записей `cursor.getItemCount()`, закрытие `cursor.close()`.  
 
-###Закрытие Cursor
-
+Зачем закрывать cursor? 
+ 
 ##JOIN
 ###Code blocks
 
