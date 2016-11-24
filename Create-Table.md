@@ -1,4 +1,4 @@
-***Syntaxis
+*** Syntaxis
 
 ```SQL
     CREATE TABLE `User` (
