@@ -100,10 +100,8 @@ public List<Data> selectData() {
 Тогда:  
 ```java
     ...
-
     int idIndex = cursor.getColumnIndex("Id");    //idIndex = 0;
     int nameIndex = cursor.getColumnIndex("Name");    //nameIndex = 1;
-    
     ...
 ```
 
